@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>hideokamoto/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "CircleCI runs here only on pushes to the default branch, so an update PR never gets a CircleCI check. No update merges by itself until a CircleCI pipeline runs on every push.",
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "The documentation site under docs/ deploys to GitHub Pages on every main push that touches docs/, so its updates stay manual even once CircleCI runs on update PRs.",
+      "matchFileNames": [
+        "docs/**"
+      ],
+      "automerge": false
+    }
+  ]
+}
